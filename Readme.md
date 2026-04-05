@@ -8,7 +8,7 @@ CodeSheriff automatically reviews every pull request in your repository. It read
 
 ---
 
-## What it does
+## What it does :
 
 - Posts **inline comments** on specific lines with issues
 - Posts a **summary report** on every PR with score, file breakdown, and verdict
@@ -18,7 +18,7 @@ CodeSheriff automatically reviews every pull request in your repository. It read
 
 ---
 
-## Setup — 3 steps
+
 
 ### Step 1 — Get your free Groq API key
 

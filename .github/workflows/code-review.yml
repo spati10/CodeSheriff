@@ -1,0 +1,38 @@
+name: CodeSheriff — AI Code Review
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  pull-requests: write
+  contents: read
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0        # full history so we can diff properly
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install -r .github/codesheriff/requirements.txt
+
+      - name: Run CodeSheriff
+        env:
+          GROQ_API_KEY:    ${{ secrets.GROQ_API_KEY }}
+          GITHUB_TOKEN:    ${{ secrets.GITHUB_TOKEN }}
+          PR_NUMBER:       ${{ github.event.pull_request.number }}
+          REPO_NAME:       ${{ github.repository }}
+          BASE_SHA:        ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA:        ${{ github.event.pull_request.head.sha }}
+        run: python .github/codesheriff/main.py

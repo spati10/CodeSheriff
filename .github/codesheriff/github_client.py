@@ -29,7 +29,7 @@ def post_review_comment(
     body:       str,
 ) -> bool:
     """Post a single inline comment on a specific line of the PR diff."""
-    try:
+    try;
         g    = _client(token)
         repo = g.get_repo(repo_name)
         pr   = repo.get_pull(pr_number)

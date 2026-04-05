@@ -17,7 +17,7 @@ from github_client import (
 
 # ── config ────────────────────────────────────────────────────────────────────
 
-GROQ_API_KEY = os.environ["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"]
+GROQ_API_KEY = os.environ["GROQ_API_KEY"]
 GITHUB_TOKEN = os.environ["GITHUB_TOKEN"]
 REPO_NAME    = os.environ["REPO_NAME"]       # e.g. "sourav/ThoughtField"
 PR_NUMBER    = int(os.environ["PR_NUMBER"])
